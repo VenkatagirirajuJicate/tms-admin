@@ -86,9 +86,11 @@ export async function POST(request: NextRequest) {
     // Fetch comprehensive data from external APIs
     console.log('🔍 Fetching comprehensive data from external APIs...');
     const apiKey = 'jk_5483dc7eb7f1b7cd730a274ec61765cc_mcka9lzk';
-    const localBaseUrl = (process.env.NEXT_PUBLIC_BASE_URL && process.env.NEXT_PUBLIC_BASE_URL.trim().length > 0
-      ? process.env.NEXT_PUBLIC_BASE_URL.trim().replace(/\/$/, '')
-      : 'http://localhost:3001');
+    
+    // Determine same-origin base URL for internal proxy calls (works on Vercel and locally)
+    const requestUrl = new URL(request.url);
+    const sameOriginBaseUrl = `${requestUrl.protocol}//${requestUrl.host}`;
+    const localBaseUrl = sameOriginBaseUrl || 'http://localhost:3001';
     
     let foundPerson = null;
     let personType = 'unknown';
